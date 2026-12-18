@@ -126,7 +126,7 @@
     ctx.font=badgeFont;
     const textWidth=ctx.measureText(heading).width;
     const badgeHeight=76;
-    const badgeWidth=Math.max(294, Math.ceil(textWidth+54));
+    const badgeWidth=Math.max(294, Math.ceil(textWidth+110));
     const badgeX=80, badgeY=42;
 
     // Light-blue offset edge visible on the left of the original TN badge.
