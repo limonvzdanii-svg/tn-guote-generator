@@ -122,14 +122,14 @@
     // This replaces the fixed-size label baked into the background template.
     const heading=$("heading").value.trim() || "Цитата года";
     ctx.save();
-    const badgeFont="bold 43px Arial";
+    const badgeFont="bold 52px Arial";
     ctx.font=badgeFont;
     const textWidth=ctx.measureText(heading).width;
-    const badgeHeight=76;
+    const badgeHeight=86;
     // Keep enough width to fully cover the original baked-in "Цитата года"
     // label from the background image, then grow with the new heading.
     const badgeWidth=Math.max(390, Math.ceil(textWidth+54));
-    const badgeX=80, badgeY=42;
+    const badgeX=80, badgeY=36;
 
     // Light-blue offset edge visible on the left of the original TN badge.
     ctx.fillStyle="#a9d8ff";
