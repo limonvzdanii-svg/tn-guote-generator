@@ -126,7 +126,9 @@
     ctx.font=badgeFont;
     const textWidth=ctx.measureText(heading).width;
     const badgeHeight=76;
-    const badgeWidth=Math.max(294, Math.ceil(textWidth+110));
+    // Keep enough width to fully cover the original baked-in "Цитата года"
+    // label from the background image, then grow with the new heading.
+    const badgeWidth=Math.max(390, Math.ceil(textWidth+54));
     const badgeX=80, badgeY=42;
 
     // Light-blue offset edge visible on the left of the original TN badge.
