@@ -118,20 +118,33 @@
       ctx.restore();
     }
 
-    // Heading badge is part of the template; custom text is redrawn over it.
-    const heading=$("heading").value.trim();
-    if(heading && heading !== "Цитата года"){
-      ctx.save();
-      // Cover the original label text while preserving the badge background.
-      ctx.fillStyle="#263c70";
-      ctx.fillRect(100,54,285,58);
-      ctx.font="bold 43px Arial";
-      ctx.fillStyle="#fff";
-      ctx.textBaseline="middle";
-      ctx.textAlign="left";
-      ctx.fillText(heading,105,83,270);
-      ctx.restore();
-    }
+    // Redraw the heading badge with a width based on the actual text.
+    // This replaces the fixed-size label baked into the background template.
+    const heading=$("heading").value.trim() || "Цитата года";
+    ctx.save();
+    const badgeFont="bold 43px Arial";
+    ctx.font=badgeFont;
+    const textWidth=ctx.measureText(heading).width;
+    const badgeHeight=76;
+    const badgeWidth=Math.max(294, Math.ceil(textWidth+54));
+    const badgeX=80, badgeY=42;
+
+    // Light-blue offset edge visible on the left of the original TN badge.
+    ctx.fillStyle="#a9d8ff";
+    roundedRect(badgeX-10,badgeY,badgeWidth+10,badgeHeight,19);
+    ctx.fill();
+
+    // Main dark-blue pill expands to fit long headings.
+    ctx.fillStyle="#263c70";
+    roundedRect(badgeX,badgeY,badgeWidth,badgeHeight,18);
+    ctx.fill();
+
+    ctx.font=badgeFont;
+    ctx.fillStyle="#ffffff";
+    ctx.textBaseline="middle";
+    ctx.textAlign="left";
+    ctx.fillText(heading,badgeX+22,badgeY+badgeHeight/2);
+    ctx.restore();
 
     $("quoteCount").textContent=String($("quote").value.length);
     $("quoteSizeValue").textContent=String(quoteSize);
