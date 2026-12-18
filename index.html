@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d3c">
+  <meta name="description" content="Локальный генератор карточек цитат в оформлении канала ТН.">
+  <title>Генератор цитат ТН</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Генератор цитат ТН">
+      <span class="brand-mark">ТН</span>
+      <span><b>ГЕНЕРАТОР ЦИТАТ</b><small>редактор оформления канала</small></span>
+    </a>
+    <div class="topbar-right"><span class="status-dot"></span>Работает в браузере</div>
+  </header>
+
+  <main class="layout">
+    <aside class="editor panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">РЕДАКТОР</p><h1>Новая цитата</h1></div>
+        <span class="version">1.0</span>
+      </div>
+
+      <section class="control-section">
+        <h2>Текст</h2>
+        <label class="field">
+          <span>Заголовок карточки</span>
+          <input id="heading" type="text" maxlength="42" value="Цитата года" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Цитата</span>
+          <textarea id="quote" rows="5" maxlength="500" placeholder="Напишите текст цитаты..."></textarea>
+          <small class="counter"><span id="quoteCount">0</span> / 500</small>
+        </label>
+        <label class="field">
+          <span>Автор</span>
+          <input id="author" type="text" maxlength="60" placeholder="Имя автора" autocomplete="off">
+        </label>
+      </section>
+
+      <section class="control-section">
+        <h2>Аватар автора</h2>
+        <label class="upload-zone" for="avatarInput">
+          <span class="upload-icon">＋</span>
+          <b>Загрузить изображение</b>
+          <small>PNG, JPG или WebP</small>
+          <input id="avatarInput" type="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <div class="avatar-tools">
+          <label class="field compact">
+            <span>Заполнение рамки</span>
+            <select id="avatarFit">
+              <option value="cover">Заполнить рамку</option>
+              <option value="contain">Вписать целиком</option>
+            </select>
+          </label>
+          <button id="removeAvatar" class="button button-quiet" type="button" disabled>Убрать аватар</button>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>Оформление текста</h2>
+        <label class="field">
+          <span class="range-label">Размер цитаты <output id="quoteSizeValue">38</output> px</span>
+          <input id="quoteSize" type="range" min="24" max="54" value="38">
+        </label>
+        <label class="field">
+          <span class="range-label">Размер автора <output id="authorSizeValue">62</output> px</span>
+          <input id="authorSize" type="range" min="34" max="82" value="62">
+        </label>
+        <label class="check-field"><input id="italicQuote" type="checkbox" checked> <span>Курсив для цитаты</span></label>
+      </section>
+
+      <div class="editor-actions">
+        <button id="downloadBtn" class="button button-primary" type="button">Скачать PNG <span>↓</span></button>
+        <button id="resetBtn" class="button button-secondary" type="button">Сбросить</button>
+      </div>
+      <p class="privacy-note">Все изображения обрабатываются на вашем устройстве. Файлы никуда не отправляются.</p>
+    </aside>
+
+    <section class="preview-column">
+      <div class="preview-toolbar">
+        <div><p class="eyebrow">ПРЕДПРОСМОТР</p><h2>Готовая карточка</h2></div>
+        <span class="resolution" id="resolutionLabel">1672 × 941 px</span>
+      </div>
+      <div class="canvas-shell">
+        <canvas id="previewCanvas" width="1672" height="941"
+          aria-label="Предпросмотр карточки цитаты"></canvas>
+      </div>
+      <div class="preview-footer">
+        <span><i></i> Предпросмотр обновляется автоматически</span>
+        <span>Формат PNG</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>ТН · Генератор цитат <span>Независимый инструмент для создания графики</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
